@@ -645,6 +645,14 @@ body.on-dark .deck{background:#09090a}
 .bottom{animation:fade .4s ease .2s both}
 .deck:before{animation:glowin .8s ease both,breathe 9s ease-in-out .8s infinite}
 
+/* wide screens: the arrows sit halfway up, one on each side, big enough to spot */
+@media (min-width:900px) and (min-height:561px){
+  .nav{position:fixed;left:28px;right:28px;top:50%;transform:translateY(-50%);justify-content:space-between;margin:0;pointer-events:none}
+  .nav .arrow{pointer-events:auto;width:54px;height:54px;font-size:20px;box-shadow:0 10px 26px -10px rgba(17,24,70,.35)}
+  body.on-dark .nav .arrow{border-color:#4a4a52;box-shadow:none}
+  .deck .slide:not(.cost-slide):not(.fit-slide){padding-left:100px;padding-right:100px}
+}
+
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 
 @media(max-width:820px){
