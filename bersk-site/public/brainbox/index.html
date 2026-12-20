@@ -823,6 +823,17 @@ function countUp(){
   };
   raf=requestAnimationFrame(step);
 }
+// Safari tints its bars from this tag, but can miss an edit to it, so swap in a fresh one
+let barWait=0;
+function paintBars(colour){
+  const swap=()=>{
+    $$('meta[name=theme-color]').forEach(m=>m.remove());
+    const m=document.createElement('meta'); m.name='theme-color'; m.content=colour;
+    document.head.appendChild(m);
+  };
+  swap();
+  clearTimeout(barWait); barWait=setTimeout(swap,500); // once more after the screen has finished sliding in
+}
 function go(n){
   n=Math.max(0,Math.min(slides.length-1,n));
   slides.forEach((s,i)=>{s.classList.toggle('on',i===n);s.classList.toggle('prev',i<n)});
@@ -839,7 +850,7 @@ function go(n){
   root.style.setProperty('--edge-bottom',bottomColour);
   root.style.backgroundColor=bottomColour;
   document.body.style.backgroundColor=bottomColour;
-  $('meta[name=theme-color]').content=bottomColour; // Safari tints its toolbar with this
+  paintBars(bottomColour);
   fitSlide(n);
   const end=slides[n].dataset.title==='End';
   document.body.classList.toggle('on-end',end);
