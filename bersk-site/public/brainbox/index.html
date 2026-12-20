@@ -589,9 +589,11 @@ html,body{background:var(--edge-bottom)}
 .bottom{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
 
 /* thin strips in the edge colours, which newer iPhone browsers can sample separately for top and bottom */
-.edge{position:fixed;left:0;right:0;height:4px;z-index:1;pointer-events:none}
-.edge-t{top:0;background:var(--edge-top)}
-.edge-b{bottom:0;background:var(--edge-bottom)}
+.edge{position:fixed;left:0;right:0;height:12px;z-index:11}
+.edge-t{top:0;background-color:var(--edge-top)}
+.edge-b{bottom:0;background-color:var(--edge-bottom)}
+/* the full-screen layer must not be fixed, or Safari may take its colour for the bars */
+.deck{position:absolute}
 
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 
@@ -823,12 +825,17 @@ function countUp(){
   };
   raf=requestAnimationFrame(step);
 }
-// Safari tints its bars from this tag, but can miss an edit to it, so swap in a fresh one
+// iOS 26+ Safari colours its bars from fixed strips at the edges and can miss a colour change on one
+// already on screen, so put fresh ones in. Older versions use the theme-color tag, replaced the same way.
 let barWait=0;
-function paintBars(colour){
+function paintBars(top,bottom){
   const swap=()=>{
+    [['.edge-t',top],['.edge-b',bottom]].forEach(([sel,colour])=>{
+      const old=$(sel), strip=old.cloneNode();
+      strip.style.backgroundColor=colour; old.replaceWith(strip);
+    });
     $$('meta[name=theme-color]').forEach(m=>m.remove());
-    const m=document.createElement('meta'); m.name='theme-color'; m.content=colour;
+    const m=document.createElement('meta'); m.name='theme-color'; m.content=bottom;
     document.head.appendChild(m);
   };
   swap();
@@ -850,7 +857,7 @@ function go(n){
   root.style.setProperty('--edge-bottom',bottomColour);
   root.style.backgroundColor=bottomColour;
   document.body.style.backgroundColor=bottomColour;
-  paintBars(bottomColour);
+  paintBars(topColour,bottomColour);
   fitSlide(n);
   const end=slides[n].dataset.title==='End';
   document.body.classList.toggle('on-end',end);
