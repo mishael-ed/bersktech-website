@@ -581,8 +581,9 @@ body.on-end .top{opacity:0}
 
 /* edge to edge: the page behind takes each screen's top and bottom colours */
 :root{--edge-top:#f7f7f5;--edge-bottom:#f7f7f5}
-html{background:linear-gradient(var(--edge-top) 80%,var(--edge-bottom) 80%) fixed var(--edge-bottom)}
-body,.deck{background:transparent}
+html,body{background:var(--edge-bottom)}
+.deck{background:var(--bg)}
+.slide.cost-slide{border-bottom-color:#1a42ee}
 .slide{border-top:env(safe-area-inset-top) solid transparent;border-bottom:env(safe-area-inset-bottom) solid transparent}
 .top{top:env(safe-area-inset-top)}
 .bottom{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
@@ -755,6 +756,7 @@ function go(n){
   root.style.setProperty('--edge-top',topColour);
   root.style.setProperty('--edge-bottom',bottomColour);
   root.style.backgroundColor=bottomColour;
+  document.body.style.backgroundColor=bottomColour;
   $('meta[name=theme-color]').content=topColour;
   fitSlide(n);
   const end=slides[n].dataset.title==='End';
