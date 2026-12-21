@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f7f7f5">
+<title>Bersk dashboard</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preload" href="/admindashboard/fonts/Urbanist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/admindashboard/style.css">
+</head>
+<body>
+<header class="top"><img src="/admindashboard/bersk-logo-dark.png" alt="Bersk"></header>
+<p class="alert" id="alert" role="alert" hidden></p>
+
+<!-- team passcode -->
+<form class="gate wrap" id="gate" hidden>
+  <img class="gate-logo" src="/admindashboard/bersk-logo-dark.png" alt="Bersk">
+  <label class="sub" for="code">Passcode</label>
+  <!-- one real input laid over four boxes, so typing, deleting and pasting all behave normally -->
+  <div class="pin">
+    <input id="code" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required>
+    <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+  </div>
+  <button class="btn" type="submit">Sign in<span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+  <p class="gate-msg" id="gateMsg" role="alert"></p>
+</form>
+
+<div id="app" hidden>
+  <div class="backdrop" id="backdrop" hidden></div>
+  <nav class="side" id="side" aria-label="Menu">
+    <div class="side-top">
+      <img class="side-logo" src="/admindashboard/bersk-logo-dark.png" alt="Bersk">
+      <button type="button" id="rail" aria-label="Collapse menu" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 3v18"/></svg></button>
+    </div>
+    <p class="side-label">Main menu</p>
+    <div class="links">
+      <a href="#overview" data-view="overview"><i class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.500 12 3l9 7.500M5 9v11a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9"/></svg></i><span>Dashboard</span></a>
+      <a href="#deals" data-view="deals"><i class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V6a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v1M3 13h18M11 13v2h2v-2"/></svg></i><span>Deals</span><b class="badge" id="openCount" title="Open deals" hidden></b></a>
+      <a href="#sources" data-view="sources"><i class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a9 9 0 1 0 9 9h-9z"/><path d="M15 3.500A8 8 0 0 1 20.500 9H15z"/></svg></i><span>Sources</span></a>
+      <a href="#outreach" data-view="outreach"><i class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10 14M21 3l-6.500 18-4.500-7-7-4.500z"/></svg></i><span>Outreach</span></a>
+      <a href="#spend" data-view="spend"><i class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8V6a2 2 0 0 0-2-2H5.500a2.500 2.500 0 0 0 0 5H19a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5.500A2.500 2.500 0 0 1 3 17.500v-11"/><path d="M16.500 14.500h.01"/></svg></i><span>Spend</span></a>
+    </div>
+    <div class="side-foot">
+      <button class="item" type="button" id="signOut" title="Sign out"><i class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"/></svg></i><span>Sign out</span></button>
+      <p class="side-label">Account</p>
+      <div class="account"><span class="avatar" aria-hidden="true">B</span><p><b>Bersk team</b><small class="edit-only">Editor</small><small class="view-only">View only</small></p></div>
+    </div>
+  </nav>
+  <button class="plus" type="button" id="plus" aria-label="Menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+
+  <main class="main">
+    <div class="view" id="v-overview">
+      <section class="intro">
+        <h1>Dashboard</h1>
+        <p class="sub" id="summary"></p>
+        <p class="note view-only">You can view. Only editors can make changes.</p>
+      </section>
+      <section>
+        <div class="visuals" id="glance"></div>
+      </section>
+      <section aria-label="Key numbers">
+        <dl class="numbers" id="numbers"></dl>
+      </section>
+      <section>
+          <h2>Pipeline by stage</h2>
+          <div class="card stages" id="stages"></div>
+        </section>
+    </div>
+
+    <div class="view" id="v-deals" hidden>
+      <h1 class="screen-title">Deals</h1>
+      <div class="split">
+        <div class="stack">
+        <section class="edit-only">
+          <h2>Add a deal</h2>
+          <form class="card form" id="dealForm">
+      <label class="full">Company<input name="company" maxlength="80" autocomplete="off" required></label>
+      <label>Lead source<select name="source"></select></label>
+      <label>Stage<select name="stage"></select></label>
+      <label>Build price<input name="build" type="number" min="0" step="any" inputmode="decimal" value="1200" required></label>
+      <label>Retainer per month<input name="retainer" type="number" min="0" step="any" inputmode="decimal" value="500" required></label>
+      <button class="btn full" type="submit">Add</button>
+    </form>
+        </section>
+        <section aria-label="Summary">
+          <h2>Summary</h2>
+          <div class="card info" id="dealInfo"></div>
+        </section>
+        </div>
+        <section id="dealsSection">
+          <h2>All deals</h2>
+          <ul class="list" id="deals"></ul>
+        </section>
+      </div>
+    </div>
+
+    <div class="view" id="v-sources" hidden>
+      <h1 class="screen-title">Sources</h1>
+      <section>
+          <h2>Leads by source</h2>
+          <div class="sources" id="sources"></div>
+        </section>
+      <section>
+        <h2>Compare sources</h2>
+        <div class="visuals" id="compare"></div>
+      </section>
+    </div>
+
+    <div class="view" id="v-outreach" hidden>
+      <h1 class="screen-title">Outreach</h1>
+      <div class="split">
+        <div class="stack">
+        <section class="edit-only">
+          <h2>Add outreach</h2>
+          <form class="card form edit-only" id="outreachForm">
+      <label>Month<select name="month"></select></label>
+      <label>Lead source<select name="source"></select></label>
+      <label class="full">People contacted<input name="count" type="number" min="1" step="1" inputmode="numeric" required></label>
+      <button class="btn full" type="submit">Add outreach</button>
+    </form>
+        </section>
+        <section aria-label="Summary">
+          <h2>Summary</h2>
+          <div class="card info" id="outreachInfo"></div>
+        </section>
+        </div>
+        <section>
+          <h2 class="view-only">All outreach</h2>
+          <ul class="list" id="outreach"></ul>
+        </section>
+      </div>
+    </div>
+
+    <div class="view" id="v-spend" hidden>
+      <h1 class="screen-title">Spend</h1>
+      <div class="split">
+        <div class="stack">
+        <section class="edit-only">
+          <h2>Add spend</h2>
+          <form class="card form edit-only" id="spendForm">
+      <label>Month<select name="month"></select></label>
+      <label>Lead source<select name="source"></select></label>
+      <label class="full">Amount in USD<input name="amount" type="number" min="0" step="any" inputmode="decimal" required></label>
+      <button class="btn full" type="submit">Add spend</button>
+    </form>
+        </section>
+        <section aria-label="Summary">
+          <h2>Summary</h2>
+          <div class="card info" id="spendInfo"></div>
+        </section>
+        </div>
+        <section>
+          <h2 class="view-only">All spend</h2>
+          <ul class="list" id="spend"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="/admindashboard/app.js"></script>
+</body>
+</html>
