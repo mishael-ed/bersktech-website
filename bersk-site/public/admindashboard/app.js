@@ -131,12 +131,12 @@ function render() {
   addIcons('#glance h3', ['target', 'phone', 'calendar', 'revenue'])
 
   $('#numbers').replaceChildren(
+    pair('Paying clients', String(t.clients)),
     pair('Open deals', String(t.open)),
     pair('Pipeline value', usd(t.pipeline)),
-    pair('Paying clients', String(t.clients)),
     pair('Cost per client', orDash(t.cost, usd)),
   )
-  addIcons('#numbers dt', ['open', 'value', 'clients', 'cost'])
+  addIcons('#numbers dt', ['clients', 'open', 'value', 'cost'])
 
   $('#sources').replaceChildren(...bySource(data).map((r) =>
     el('article', { className: 'card source' + (r.best ? ' best' : '') },
@@ -153,13 +153,13 @@ function render() {
   const counts = STAGES.map((stage) => data.deals.filter((d) => d.stage === stage))
   const most = Math.max(1, ...counts.map((c) => c.length))
   $('#stages').replaceChildren(...STAGES.map((stage, i) => {
-    const fill = el('i', { className: stage === 'Lost' ? 'grey' : '' })
-    fill.style.width = (counts[i].length / most) * 100 + '%'
-    return el('div', {},
-      el('div', { className: 'stage-top' },
-        el('b', { textContent: stage }),
-        el('span', { textContent: `${plural(counts[i].length, 'deal')} · ${usd(sum(counts[i], firstYear))}` })),
-      el('div', { className: 'bar' }, fill))
+    const n = counts[i].length
+    const node = el('div', { className: 'stage' + (stage === 'Lost' ? ' lost' : '') + (n ? '' : ' none') },
+      el('p', {}, el('b', { textContent: stage }), el('span', { textContent: usd(sum(counts[i], firstYear)) })),
+      el('strong', { textContent: String(n), title: plural(n, 'deal') }),
+      el('div', { className: 'bar' }, el('i')))
+    node.style.setProperty('--fill', (n / most) * 100 + '%')
+    return node
   }))
 
   const deals = [...data.deals].sort((a, b) => b.added.localeCompare(a.added))
