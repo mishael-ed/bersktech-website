@@ -10,7 +10,7 @@ const next = [
 
 const projectTypes = [
   'Website or web app', 'Custom software', 'Mobile app',
-  'AI agent or chatbot', 'Automation', 'Not sure yet',
+  'AI agent or chatbot', 'Automation', 'Lead generation system', 'Not sure yet',
 ]
 
 export default function Contact() {

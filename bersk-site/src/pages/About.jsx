@@ -27,8 +27,8 @@ export default function AboutPage() {
             </p>
             <p>
               Based in Lagos, Nigeria, we are a team of exceptional developers, engineers, and creative
-              problem-solvers building technology that helps businesses operate smarter, move faster,
-              and achieve more.
+              problem-solvers building automations and custom software that help businesses run better,
+              save money, make more money and get more leads.
             </p>
             <p>
               We bring together some of the best development talent to design, build, and deliver digital

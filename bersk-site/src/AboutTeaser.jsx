@@ -14,8 +14,9 @@ export default function AboutTeaser() {
           <p className="about-teaser-copy">
             At Bersk Technologies, we believe great software starts with understanding people,
             businesses, and the problems worth solving. Based in Lagos, Nigeria, we are a team of
-            exceptional developers, engineers, and creative problem-solvers building technology that
-            helps businesses operate smarter, move faster, and achieve more.
+            exceptional developers, engineers, and creative problem-solvers building automations and
+            custom software that help businesses run better, save money, make more money and get
+            more leads.
           </p>
           <NavLink to="/about" className="btn btn-primary btn-lg">
             More about us <ArrowRight size={16} />

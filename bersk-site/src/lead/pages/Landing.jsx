@@ -257,7 +257,7 @@ export default function Landing() {
             </ul>
             {g.quote && (
               <blockquote className="lp-quote">
-                “{g.quote}”{g.quoteBy && <cite> — {g.quoteBy}</cite>}
+                “{g.quote}”{g.quoteBy && <cite>, {g.quoteBy}</cite>}
               </blockquote>
             )}
           </div>

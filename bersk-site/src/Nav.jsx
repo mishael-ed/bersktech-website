@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { NavLink } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 
 export default function Nav() {
@@ -44,6 +44,7 @@ export default function Nav() {
           <div className="nav-links">
             <NavLink to="/" end className={({ isActive }) => 'nav-link' + (isActive ? ' active' : '')}>Home</NavLink>
             <NavLink to="/services" className={({ isActive }) => 'nav-link' + (isActive ? ' active' : '')}>Services</NavLink>
+            <Link to="/#products" className="nav-link">Products</Link>
             <NavLink to="/case-studies" className={({ isActive }) => 'nav-link' + (isActive ? ' active' : '')}>Case Studies</NavLink>
             <NavLink to="/blog" className={({ isActive }) => 'nav-link' + (isActive ? ' active' : '')}>Blog</NavLink>
             <NavLink to="/about" className={({ isActive }) => 'nav-link' + (isActive ? ' active' : '')}>About</NavLink>
@@ -60,6 +61,7 @@ export default function Nav() {
         <div className="mobile-overlay-links">
           <NavLink to="/" end className={({ isActive }) => 'mobile-link' + (isActive ? ' active' : '')} onClick={close}>Home</NavLink>
           <NavLink to="/services" className={({ isActive }) => 'mobile-link' + (isActive ? ' active' : '')} onClick={close}>Services</NavLink>
+          <Link to="/#products" className="mobile-link" onClick={close}>Products</Link>
           <NavLink to="/case-studies" className={({ isActive }) => 'mobile-link' + (isActive ? ' active' : '')} onClick={close}>Case Studies</NavLink>
           <NavLink to="/blog" className={({ isActive }) => 'mobile-link' + (isActive ? ' active' : '')} onClick={close}>Blog</NavLink>
           <NavLink to="/about" className={({ isActive }) => 'mobile-link' + (isActive ? ' active' : '')} onClick={close}>About</NavLink>

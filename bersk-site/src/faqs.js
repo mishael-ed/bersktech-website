@@ -3,11 +3,11 @@
 export const FAQS = [
   {
     q: 'Where is Bersk Technologies based?',
-    a: 'Bersk Technologies is a software development company based in Lagos, Nigeria. We work with businesses and individuals in Nigeria, the United States and online worldwide.',
+    a: 'Bersk Technologies builds automations and custom software, and is based in Lagos, Nigeria. We work with businesses and individuals in Nigeria, the United States and online worldwide.',
   },
   {
     q: 'Does Bersk build custom software, websites and mobile apps in Lagos?',
-    a: 'Yes. Our Lagos-based team of developers and engineers builds custom software, websites, online stores, mobile apps for iPhone and Android, AI chatbots and business automation.',
+    a: 'Yes. Our Lagos-based team of developers and engineers builds automations, custom software, lead generation systems, websites, online stores, mobile apps for iPhone and Android, and AI chatbots.',
   },
   {
     q: 'Do I need to know how to code to work with Bersk?',

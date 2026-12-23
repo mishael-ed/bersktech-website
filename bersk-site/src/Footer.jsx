@@ -12,7 +12,7 @@ export default function Footer() {
               <img src="/logos/logo-white.webp" alt="Bersk Technologies" className="footer-logo" width="140" height="48" loading="lazy" decoding="async" />
             </NavLink>
             <p className="footer-desc">
-              A software development company in Lagos, Nigeria. Websites, software systems and AI automation for businesses and individuals, built to bring your ideas to life.
+              Bersk builds automations and custom software that help businesses run better, save money, make more money and get more leads.
             </p>
             <div className="footer-social">
               <a href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer me" aria-label="Bersk Technologies on Instagram">
@@ -32,14 +32,15 @@ export default function Footer() {
           <div className="footer-col">
             <div className="footer-col-head">Services</div>
             <ul>
-              <li><NavLink to="/services">Websites &amp; Web Apps</NavLink></li>
-              <li><NavLink to="/services">Custom Software</NavLink></li>
               <li><NavLink to="/services">AI &amp; Automation</NavLink></li>
+              <li><NavLink to="/services">Custom Software</NavLink></li>
+              <li><NavLink to="/services">Websites &amp; Web Apps</NavLink></li>
             </ul>
           </div>
           <div className="footer-col">
             <div className="footer-col-head">Company</div>
             <ul>
+              <li><NavLink to="/#products">Products</NavLink></li>
               <li><NavLink to="/about">About</NavLink></li>
               <li><NavLink to="/blog">Blog</NavLink></li>
               <li><NavLink to="/case-studies">Case Studies</NavLink></li>
@@ -57,7 +58,7 @@ export default function Footer() {
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Bersk. All rights reserved.</span>
-          <span>Technology solutions for modern business</span>
+          <span>Automation and custom software for modern business</span>
         </div>
       </div>
     </footer>

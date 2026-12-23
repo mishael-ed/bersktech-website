@@ -18,23 +18,23 @@ export const SITE = {
 }
 
 const SERVICES = [
-  { name: 'Websites & Web Applications', desc: 'Fast, secure, custom-designed websites, online stores and web apps.' },
-  { name: 'Custom Software Systems', desc: 'Dashboards, booking systems, internal tools and mobile apps built around how your business works.' },
-  { name: 'AI Systems & Chatbots', desc: 'AI assistants and appointment setters that answer customers and qualify leads around the clock.' },
-  { name: 'Business Process Automation', desc: 'Automations that connect your tools and remove repetitive work.' },
+  { name: 'Business Process Automation', desc: 'Workflows and AI that connect your tools and remove repetitive work.' },
+  { name: 'Custom Software Systems', desc: 'Internal systems, client portals and tools built around how your business runs.' },
+  { name: 'Lead Generation Systems', desc: 'Systems that capture, follow up and convert more leads automatically.' },
+  { name: 'Websites & Web Applications', desc: 'Fast, clear websites and web apps that support your business.' },
 ]
 
 export const PAGES = {
   '/': {
-    title: 'Software Development Company in Lagos, Nigeria | Bersk',
+    title: 'Bersk | Automation and custom software for modern business',
     description:
-      'Bersk Technologies is a Lagos-based software development company building custom software, websites, mobile apps and AI automation for businesses worldwide.',
+      'Bersk builds automations and custom software that help businesses run better, save money, make more money and get more leads.',
     crumb: 'Home',
   },
   '/services': {
-    title: 'Software, Web & AI Development Services in Lagos | Bersk',
+    title: 'Automation and Custom Software Services | Bersk',
     description:
-      'Custom software, websites, mobile apps, AI chatbots and automation from a Lagos, Nigeria team. You approve every stage, with a clear scope and price.',
+      'Automation, custom software, lead generation systems and websites from a Lagos, Nigeria team. You approve every stage, with a clear scope and price.',
     crumb: 'Services',
   },
   '/case-studies': {
@@ -52,7 +52,7 @@ export const PAGES = {
   '/about': {
     title: 'About Bersk Technologies | Software Team in Lagos',
     description:
-      'Meet Bersk Technologies, a Lagos-based team of developers and engineers building custom software, web apps and digital platforms around your business.',
+      'Meet Bersk Technologies, a Lagos-based team of developers and engineers building automations and custom software around your business.',
     crumb: 'About',
   },
   '/contact': {
@@ -128,7 +128,7 @@ const organization = () => ({
   knowsLanguage: 'en',
   knowsAbout: [
     'Software development in Lagos, Nigeria', 'Website development', 'Custom software development', 'Mobile app development',
-    'E-commerce development', 'AI chatbots', 'Business process automation',
+    'E-commerce development', 'AI chatbots', 'Business process automation', 'Lead generation systems',
   ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',

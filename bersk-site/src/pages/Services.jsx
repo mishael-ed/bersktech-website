@@ -89,13 +89,12 @@ export default function Services() {
         <div className="container">
           <div className="section-eyebrow">Services</div>
           <h1 className="section-title">
-            Websites, Software Systems<br />&amp;{' '}
-            <span className="gradient-text">AI Automation</span>
+            Automation, Custom Software<br />&amp;{' '}
+            <span className="gradient-text">Websites</span>
           </h1>
           <p className="section-body">
-            Bersk Technologies is a software development company in Lagos, Nigeria. We build the
-            technology businesses and individuals need to bring ideas to life, operate smarter and
-            scale with confidence.
+            Bersk builds automations and custom software that help businesses run better, save money, make more money and get more leads.
+            We are based in Lagos, Nigeria, and work with clients worldwide.
           </p>
         </div>
       </div>

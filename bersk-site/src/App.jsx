@@ -1,60 +1,66 @@
 import './App.css'
 import {
   Globe, CheckCircle2, TrendingUp, Code2, Bot, Clock, Cpu, Cloud, Layers,
-  Star, ArrowUpRight, ChevronRight, Mail, Zap, Shield, BarChart3, Users,
-  UserX, MessageSquareOff, Wallet, Compass,
+  Star, ArrowUpRight, ChevronRight, Mail, Zap, BarChart3, Users,
+  UserX, Repeat, Unplug, Puzzle, Workflow, Target, Plug,
 } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 import Testimonials from './Testimonials.jsx'
 import AboutTeaser from './AboutTeaser.jsx'
+import Products from './Products.jsx'
 
 const services = [
   {
-    icon: <Globe size={26} />,
-    title: 'Websites & Web Apps',
-    desc: 'Fast, modern websites, portals and web apps built around your brand and designed to turn visitors into customers.',
+    icon: <Workflow size={26} />,
+    title: 'Automation',
+    desc: 'Remove repetitive work with workflows and AI so your team focuses on what matters.',
   },
   {
     icon: <Code2 size={26} />,
-    title: 'Custom Software Systems',
-    desc: 'Dashboards, CRMs, booking and internal tools tailored to how your business actually runs, not off-the-shelf compromises.',
+    title: 'Custom Software',
+    desc: 'Tools built around how your business actually runs, from internal systems to client portals.',
   },
   {
-    icon: <Bot size={26} />,
-    title: 'AI & Automation',
-    desc: 'AI agents, appointment setters, chatbots and automated workflows that handle the repetitive work around the clock.',
+    icon: <Target size={26} />,
+    title: 'Lead Generation Systems',
+    desc: 'Capture, follow up and convert more leads automatically.',
+  },
+  {
+    icon: <Globe size={26} />,
+    title: 'Websites and Web Apps',
+    desc: 'Fast, clear sites and apps that support your business.',
   },
 ]
 
 const problems = [
   {
+    icon: <Repeat size={26} />,
+    title: 'Your team repeats the same manual work every day',
+    desc: 'Copying data, sending the same messages, building the same report. Those are hours your people could spend growing the business.',
+  },
+  {
     icon: <UserX size={26} />,
-    title: "Can't find a developer you trust",
-    desc: 'Good developers are hard to find, and harder to know are reliable. Many people end up hiring and firing one after another.',
+    title: 'Leads slip through because nothing follows up',
+    desc: 'Someone asks about your service, then everyone gets busy. With no system to follow up, that sale goes cold.',
   },
   {
-    icon: <MessageSquareOff size={26} />,
-    title: "Hard to get them to see your vision",
-    desc: "You know exactly what you want, but it gets lost in translation between your idea and what's actually built.",
+    icon: <Unplug size={26} />,
+    title: "Your tools don't talk to each other",
+    desc: 'Your CRM, inbox and spreadsheets each hold part of the story, so your team retypes information and hunts for answers.',
   },
   {
-    icon: <Wallet size={26} />,
-    title: 'Scared to risk your whole budget',
-    desc: "Putting everything into an app without knowing if it will succeed is a real fear, and a fair one.",
-  },
-  {
-    icon: <Compass size={26} />,
-    title: 'No proven system to follow',
-    desc: 'Without a clear process for planning, designing and developing, time and money get wasted on features nobody needs.',
+    icon: <Puzzle size={26} />,
+    title: 'Off the shelf software never quite fits',
+    desc: 'You bend your process around the tool, carry features you never use and still need workarounds.',
   },
 ]
 
 const differentiators = [
   'AI-powered speed with human expertise guiding every step',
   'We plan, design and build, so you never have to hunt for a developer',
-  'Your vision is captured clearly before a line of code is written',
+  'Your workflow is mapped out clearly before a line of code is written',
   'Launch on time and under budget, with no wasted features',
-  'One team for your website, software and automation',
+  'One team for your automation, custom software and websites',
   "Transparent process: you always know what's happening",
 ]
 
@@ -81,7 +87,7 @@ const industries = [
   'Real Estate', 'Healthcare', 'E-commerce', 'Finance', 'Education', 'Enterprise Teams',
 ]
 
-const stack = ['Web & Mobile', 'AI & Automation', 'Cloud & DevOps', 'Data & Analytics']
+const stack = ['AI & Automation', 'Web & Mobile', 'Cloud & DevOps', 'Data & Analytics']
 
 const results = [
   { icon: <Clock size={22} />,      text: 'Hours saved through automation' },
@@ -108,13 +114,12 @@ export default function Home() {
             Tech Solutions for Everyone
           </div>
           <h1 className="hero-headline">
-            Your Ideas, Built With Tech.<br />
-            <span className="gradient-text">Brought to Life.</span>
+            Automation and custom software that{' '}
+            <span className="gradient-text">make your business run better.</span>
           </h1>
           <p className="hero-sub">
-            Have an idea but can't code? Bersk Technologies turns it into real software, websites and
-            AI automation through a proven, AI-powered, human-led process, so you launch on time,
-            on budget, and get it right the first time.
+            We build the systems that save you time and money, bring in more leads, and fit the way
+            your business actually works.
           </p>
           <div className="hero-ctas">
             <NavLink to="/contact" className="btn btn-primary btn-lg">Book a Strategy Call</NavLink>
@@ -127,13 +132,13 @@ export default function Home() {
       <div className="trust-bar">
         <div className="trust-track">
           {[...Array(8)].flatMap((_, rep) => [
-            { icon: <Globe size={14} />, text: 'Websites' },
+            { icon: <Workflow size={14} />, text: 'Automation' },
             { icon: <Code2 size={14} />, text: 'Custom Software' },
-            { icon: <Bot size={14} />, text: 'AI Automation' },
-            { icon: <Cloud size={14} />, text: 'Cloud & Integrations' },
+            { icon: <Bot size={14} />, text: 'AI Assistants' },
+            { icon: <Target size={14} />, text: 'Lead Generation Systems' },
+            { icon: <Globe size={14} />, text: 'Websites and Web Apps' },
+            { icon: <Plug size={14} />, text: 'Integrations' },
             { icon: <Zap size={14} />, text: 'Fast Delivery' },
-            { icon: <Shield size={14} />, text: 'Secure & Reliable' },
-            { icon: <Layers size={14} />, text: 'Scalable Architecture' },
           ].map((item, i) => (
             <span key={`${rep}-${i}`} className="trust-item" aria-hidden={rep > 0}>
               <span className="trust-icon">{item.icon}</span>
@@ -150,12 +155,12 @@ export default function Home() {
             <div className="problem-copy">
               <div className="section-eyebrow">Sound Familiar?</div>
               <h2 className="section-title">
-                Got an idea for an app or software,{' '}
-                <span className="gradient-text">but you don't know how to code?</span>
+                Is your business losing time and money{' '}
+                <span className="gradient-text">to the way it works?</span>
               </h2>
               <p className="section-body">
-                You're not alone. Most great ideas never launch, not because they're bad, but because
-                building them without a proven system is risky, slow and expensive.
+                You're not alone. Busywork, missed follow ups and disconnected tools quietly slow good
+                businesses down.
               </p>
             </div>
             <div className="showcase-frame problem-media">
@@ -179,8 +184,8 @@ export default function Home() {
             ))}
           </div>
           <p className="problem-note">
-            The result? Wasted time, wasted money and an idea that never takes off.
-            It doesn't have to go that way.
+            The result? Lost hours, lost leads and money left on the table.
+            It doesn't have to stay that way.
           </p>
         </div>
       </section>
@@ -196,14 +201,14 @@ export default function Home() {
         <div className="container">
           <div className="section-eyebrow">What We Do</div>
           <h2 className="section-title">
-            Everything your business needs to{' '}
-            <span className="gradient-text">run on tech.</span>
+            Automation and custom software{' '}
+            <span className="gradient-text">built around your business.</span>
           </h2>
           <p className="section-body">
-            From your first website to fully automated operations, we build the digital
-            foundation that helps businesses and individuals turn ideas into working products.
+            We build automations and custom software that help your business run better, save money,
+            make more money and get more leads.
           </p>
-          <div className="services-grid">
+          <div className="services-grid problem-grid">
             {services.map((s) => (
               <div key={s.title} className="glass-card service-card">
                 <div className="service-icon">{s.icon}</div>
@@ -214,6 +219,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ── PRODUCTS (content in products.js) ── */}
+      <Products />
 
       {/* ── WHY BERSK ── */}
       <section className="section section-solid why-section">
@@ -226,7 +234,7 @@ export default function Home() {
                 <span className="gradient-text">We give you a proven system.</span>
               </h2>
               <p className="section-body">
-                Our AI-powered, human-led development process takes your idea from plan to launch, so you validate before you overspend and build the right thing, the right way, the first time.
+                Our AI-powered, human-led process takes your automation or custom software from plan to launch, so you validate before you overspend and build the right thing, the right way, the first time.
               </p>
             </div>
             <figure className="why-visual">
@@ -313,7 +321,7 @@ export default function Home() {
           <h2 className="section-title">Our tech toolkit spans:</h2>
           <div className="cities-grid">
             {stack.map((c, i) => {
-              const Icon = [Layers, Cpu, Cloud, BarChart3][i]
+              const Icon = [Cpu, Layers, Cloud, BarChart3][i]
               return (
                 <div key={c} className="glass-card city-card">
                   <Icon size={18} className="city-icon" />
